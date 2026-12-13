@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leasing Klar — Autokosten im Vergleich</title>
+<style>
+:root{color-scheme:light;--ink:#142633;--muted:#4f6473;--line:#d7e2e7;--paper:#f0f5f7;--teal:#006854;--navy:#102c3b;--blue:#24599a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}.frame{width:min(1160px,calc(100% - 36px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;letter-spacing:-.045em;font-size:1.3rem}.mark{display:inline-grid;place-items:center;width:31px;height:31px;border-radius:8px;background:#b9f5df;margin-right:9px;color:#064e41}nav div:last-child{display:flex;gap:14px;font-size:.9rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{background:var(--navy);color:#fff;padding:48px 0 76px;background-image:radial-gradient(ellipse at 88% 2%,#1a5a58,transparent 55%)}.hero h1{font-size:clamp(2.45rem,6vw,4.8rem);line-height:1.02;letter-spacing:-.075em;margin:0 0 16px}.hero h1 em{color:#a0efd2;font-style:normal}.hero p{color:#dae8ed;margin:0;max-width:52ch}.results{margin-top:-43px;position:relative}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;min-width:0}.result{border-top:4px solid var(--blue)}.result:nth-child(2){border-top-color:var(--teal)}.eyebrow{font-size:.82rem;font-weight:750;color:var(--muted);letter-spacing:.04em}.result h2{margin:3px 0 9px;overflow-wrap:anywhere}.price{font-size:clamp(1.8rem,4vw,3.15rem);font-weight:850;letter-spacing:-.065em;line-height:1.1}.unit,.muted,small{color:var(--muted)}small{font-size:.88rem}.result dl{margin:15px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px}.result dd{margin:0;font-weight:700}.result dt{font-size:.86rem;color:var(--muted)}.verdict{background:#d8f3e9;color:#06483c;border-radius:12px;padding:13px 17px;margin:13px 0 0;font-weight:650}.note{font-size:.9rem;color:var(--muted)}
+section[id]{scroll-margin-top:18px;margin-top:32px}h2{letter-spacing:-.04em;line-height:1.18}h3{margin:0 0 8px}.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.heading h2,.heading p{margin:0}.button{border:1px solid #adbec7;border-radius:8px;background:#fff;padding:7px 12px;font-weight:650}.button:hover{background:#e9f2f7}.profile{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}.profile .field{width:min(220px,100%)}.profile p{margin:0}.field{display:grid;gap:4px;align-content:start}.field span{font-size:.9rem;font-weight:650}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fields p,.wide{grid-column:1/-1;margin:0}input,select{min-width:0;width:100%;background:#fff;border:1px solid #adbec7;border-radius:8px;padding:8px 10px}select{appearance:none;padding-right:30px;background:linear-gradient(45deg,transparent 50%,#4f6473 50%) right 15px center/5px 5px no-repeat,linear-gradient(135deg,#4f6473 50%,transparent 50%) right 10px center/5px 5px no-repeat}input:focus,select:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #096f8d;outline-offset:2px}input:invalid{border-color:#b13734}details{border-top:1px solid var(--line);margin-top:12px;padding-top:11px}summary{cursor:pointer;font-weight:750;padding:5px 0}details .fields{margin:9px 0 6px}.extra{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:7px;margin:8px 0;align-items:center}.extra button{padding:6px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:420px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{overflow-wrap:anywhere}tfoot{font-weight:800;background:#eaf3f7}.bars{display:grid;gap:9px;margin:12px 0}.bar{background:#e8eff3;border-radius:99px;overflow:hidden;height:8px}.bar i{display:block;height:100%;background:var(--blue)}.bar:nth-child(2) i{background:var(--teal)}footer{margin:38px 0 25px;font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:660px){.grid{grid-template-columns:1fr}.card{padding:16px}.hero{padding-top:36px}.extra{grid-template-columns:1fr 1fr}.frame{width:calc(100% - 24px)}}
+</style>
+<header><nav class="frame" aria-label="Navigation"><div class="brand"><span class="mark" aria-hidden="true">≈</span>Leasing Klar</div><div><a href="#angebote">Eingaben</a><a href="#aufschluesselung">Kosten im Detail</a></div></nav></header>
+<div class="hero"><div class="frame"><h1>Was kostet dein Auto <em>wirklich?</em></h1><p>Vergleiche zwei Leasingangebote inklusive Energie, Versicherung und aller Nebenkosten.</p></div></div>
+<main class="frame">
+<div class="results"><div class="grid" id="results"></div><p class="verdict" id="verdict" role="status"></p></div>
+<section id="angebote"><div class="heading"><div><h2>Deine zwei Angebote</h2><p class="note" id="mode"></p></div><div><button class="button" id="demo">Beispiel laden</button> <button class="button" id="clear">Eigene Angebote</button></div></div>
+<div class="card profile"><label class="field"><span>Jahresfahrleistung · km</span><input id="distance" type="number" min="0" step="1" required></label><p class="muted">Das Fahrprofil gilt für beide Fahrzeuge.</p></div><div class="grid" id="editors"></div></section>
+<section id="aufschluesselung"><div class="heading"><h2>Kosten pro Monat im Detail</h2></div><div class="card"><p class="note">Einmalige Kosten und Rückgabekosten werden auf die Vertragsmonate verteilt.</p><div id="bars" class="bars" aria-hidden="true"></div><div id="breakdown" class="table-wrap"></div></div></section>
+<section id="szenarien"><div class="heading"><h2>Was wäre, wenn?</h2></div><div class="card"><div class="fields"><label class="field"><span>Jahreskilometer im Szenario</span><input id="scenarioKm" type="number" min="0" step="1" placeholder="Wie im Fahrprofil"></label><label class="field"><span>Energiepreise ändern sich um · %</span><input id="scenarioPrice" type="number" min="-100" step="any" value="0"></label><label class="field"><span>Heimladeanteil im Szenario · %</span><input id="scenarioHome" type="number" min="0" max="100" step="any" placeholder="Wie im Angebot"></label></div><p id="scenarioResult" role="status"></p><p class="note" id="threshold"></p></div></section>
+<footer>Alle Beträge brutto. Deine Eingaben bleiben in diesem Browser.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const euro = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const money = amount => euro.format(amount);
+const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const num = value => Number(value || 0);
+const present = value => value !== '' && value != null;
+const fuelNames = {petrol:'Benzin',diesel:'Diesel',electric:'Elektro'};
+
+const fields = {
+  lease: ['Leasingrate · €/Monat',true], months:['Laufzeit · Monate',true,1,120,1],
+  down:['Sonderzahlung · €'], delivery:['Überführung / Abholung · €'], registration:['Zulassung & Kennzeichen · €'], fees:['Vertragsgebühren · €'], deposit:['Rückzahlbare Kaution · €'],
+  included:['Freikilometer · km/Jahr',true,0,null,1], tolerance:['Kilometertoleranz gesamt · km'], extraKm:['Mehrkilometer · €/km'], fewerKm:['Minderkilometer · €/km'], refundCap:['Max. vergütete Minderkilometer · km'],
+  returnFees:['Rücktransport & Aufbereitung · €'], damage:['Rücklage für Rückgabeschäden · €'],
+  tax:['Kfz-Steuer · €/Jahr',true], insurance:['Versicherung inkl. Kasko · €/Jahr',true], gap:['Separater GAP-Schutz · €/Jahr'], roadside:['Schutzbrief · €/Jahr'],
+  fuelUse:['Realverbrauch · l/100 km',true,0.01], fuelPrice:['Kraftstoffpreis · €/l',true],
+  powerUse:['Realverbrauch · kWh/100 km',true,0.01], homeShare:['Anteil zu Hause · %',true,0,100], dcShare:['Anteil öffentlich DC · %',false,0,100],
+  homePrice:['Strompreis zu Hause · €/kWh',true], publicPrice:['Strompreis unterwegs / AC · €/kWh',true], dcPrice:['Strompreis unterwegs / DC · €/kWh',true],
+  loss:['Ladeverluste · % der bezogenen Energie',false,0,99], chargeFee:['Ladetarif-Grundgebühr · €/Monat'],
+  package:['Servicepaket · €/Monat'], maintenance:['Wartung, Inspektionen, HU/AU · €/Jahr'], wear:['Verschleiß, AdBlue & Flüssigkeiten · €/Jahr'], tires:['Reifen, Wechsel & Lagerung · €/Jahr'],
+  parking:['Garage & Stellplatz · €/Monat'], care:['Parkgebühren & Pflege · €/Monat'], wallbox:['Anteilige Wallbox & Installation · €'], accessories:['Zubehör · €'], credit:['Gutschriften gesamt · €']
+};
+const groups = [
+  ['Leasing und Startkosten',['lease','months','down','delivery','registration','fees','deposit'],true],
+  ['Tanken oder Laden',[],true],
+  ['Steuer und Versicherung',['tax','insurance','gap','roadside'],true],
+  ['Kilometer und Rückgabe',['included','tolerance','extraKm','fewerKm','refundCap','returnFees','damage']],
+  ['Wartung und Reifen',['package','maintenance','wear','tires']],
+  ['Stellplatz, Zubehör und Gutschriften',['parking','care','wallbox','accessories','credit']]
+];
+const labels = ['Leasing und Startkosten','Energie','Steuer und Versicherung','Wartung und Reifen','Kilometer und Rückgabe','Weitere laufende Kosten','Zubehör und Wallbox','Gutschriften'];
+function example(){
+  return {demo:true,km:15000, cars:[
+    {name:'Kompaktwagen',type:'petrol',months:36,lease:279,delivery:950,registration:130,included:15000,extraKm:0.15,tax:132,insurance:800,fuelUse:6.4,fuelPrice:1.75,maintenance:290,tires:160},
+    {name:'E-Kompaktwagen',type:'electric',months:36,lease:329,delivery:990,registration:130,included:15000,extraKm:0.17,tax:0,insurance:880,powerUse:17.6,homeShare:70,homePrice:0.30,publicPrice:0.53,loss:8,maintenance:160,tires:190}
+  ]};
+}
+const storageKey = 'leasing-klar-v1';
+let state = example();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if(saved?.cars?.length === 2) state = saved;
+} catch {}
+function save(){
+  try {localStorage.setItem(storageKey,JSON.stringify(state));} catch {}
+}
+function field(key, car){
+  const [label,required,min=0,max,step='any'] = fields[key];
+  return `<label class="field" data-row="${key}"><span>${label}</span><input type="number" min="${min}" ${max == null ? '' : `max="${max}"`} step="${step}" ${required?'data-needed="true"':''} data-key="${key}" value="${esc(car[key])}" placeholder="${required?'Offen':'0'}"></label>`;
+}
+function extras(car){
+  return (car.extras || []).map((item,i)=>`<div class="extra" data-extra="${i}"><input aria-label="Name der Zusatzposition" data-entry="name" value="${esc(item.name)}" placeholder="Bezeichnung"><input aria-label="Betrag in Euro" data-entry="amount" type="number" step="any" value="${esc(item.amount)}" placeholder="€"><select aria-label="Zahlungsrhythmus" data-entry="when">${Object.entries({start:'Bei Start',monthly:'Monatlich',annual:'Jährlich',end:'Bei Rückgabe'}).map(([k,v])=>`<option value="${k}" ${item.when===k?'selected':''}>${v}</option>`).join('')}</select><button class="button" data-remove="${i}" aria-label="Zusatzposition entfernen">×</button></div>`).join('');
+}
+function taxFields(editor,car){
+  const count = Math.ceil(Math.min(120,Math.max(0,num(car.months)))/12);
+  const box = editor.querySelector('[data-taxes]');
+  if (box.dataset.count === String(count)) return;
+  box.dataset.count = count;
+  box.innerHTML = Array.from({length:Math.max(0,count-1)},(_,i)=>`<label class="field"><span>Kfz-Steuer im ${i+2}. Vertragsjahr · €</span><input type="number" min="0" step="any" data-tax="${i+2}" value="${esc(car.taxes?.[i+2])}" placeholder="Wie im 1. Jahr"></label>`).join('');
+}
+function editorMarkup(car,i){
+  return `<article class="card" data-car="${i}"><h3>Fahrzeug ${i?'B':'A'}</h3><div class="fields"><label class="field"><span>Name des Angebots</span><input data-key="name" maxlength="70" value="${esc(car.name)}" placeholder="Modell oder Angebot"></label><label class="field"><span>Antrieb</span><select data-key="type">${Object.entries(fuelNames).map(([key,label])=>`<option value="${key}" ${car.type===key?'selected':''}>${label}</option>`).join('')}</select></label></div>
+  ${groups.map(([title,keys,open],index)=>`<details ${open?'open':''}><summary>${title}</summary><div class="fields">${(index===1?['fuelUse','fuelPrice','powerUse','homeShare','dcShare','homePrice','publicPrice','dcPrice','loss','chargeFee']:keys).map(key=>field(key,car)).join('')}${index===1?'<p class="note" data-mix></p><p class="note" data-loss>Verluste nur ergänzen, wenn dein Verbrauch vor Ladeverlusten gemessen wurde.</p>':''}${index===2?'<div class="fields wide" data-taxes></div>':''}${index===4?'<p class="note">Zusatzkosten nur eintragen, soweit sie nicht im Servicepaket enthalten sind.</p>':''}</div></details>`).join('')}
+  <details><summary>Eigene Kostenpositionen</summary><p class="note">Positive Beträge sind Kosten, negative Beträge Gutschriften.</p><div data-extras>${extras(car)}</div><button class="button" data-add>Position hinzufügen</button></details></article>`;
+}
+function updateEditor(editor,car){
+  const electric = car.type==='electric';
+  const home = num(car.homeShare);
+  const dc = num(car.dcShare);
+  const ac = 100-home-dc;
+  const visibility = {fuelUse:!electric,fuelPrice:!electric,powerUse:electric,homeShare:electric,dcShare:electric && (home<100 || dc>0),homePrice:electric,publicPrice:electric,dcPrice:electric && dc>0,loss:electric,chargeFee:electric};
+  for(const [key,visible] of Object.entries(visibility)){
+    const row = editor.querySelector(`[data-row="${key}"]`);
+    row.hidden = !visible;
+    row.querySelector('input').disabled = !visible;
+  }
+  const mix = editor.querySelector('[data-mix]');
+  mix.hidden = !electric;
+  editor.querySelector('[data-loss]').hidden = !electric;
+  mix.textContent = ac<0?'Heimladen und Schnellladen dürfen zusammen höchstens 100 % ergeben.':`Lademix · ${home} % zu Hause, ${Number(ac.toFixed(2))} % öffentlich AC, ${dc} % öffentlich DC.`;
+  taxFields(editor,car);
+}
+function calculate(car,km,energyFactor=1,homeOverride=null){
+  const months = num(car.months);
+  const years = months/12;
+  const distance = km*years;
+  const home = homeOverride ?? num(car.homeShare);
+  const previousAway = 100-num(car.homeShare);
+  const dc = homeOverride===null ? num(car.dcShare) : previousAway>0 ? num(car.dcShare)*(100-home)/previousAway : 0;
+  const ac = 100-home-dc;
+  const plug = car.type==='electric';
+  const needed = ['months','lease','included','tax','insurance',...(plug?['powerUse','homeShare',...(home>0?['homePrice']:[]),...(ac>1e-8?['publicPrice']:[]),...(dc>1e-8?['dcPrice']:[])]:['fuelUse','fuelPrice'])];
+  const missing = needed.filter(key=>!present(car[key]));
+  const bill = (...keys)=>keys.reduce((total,key)=>total+num(car[key]),0);
+  const netKm = distance - num(car.included)*years;
+  const tolerance = num(car.tolerance);
+  if(present(car.included) && netKm>tolerance && !present(car.extraKm)) missing.push('extraKm');
+  const reimbursable = Math.max(0,-netKm-tolerance);
+  const refundKm = present(car.refundCap)?Math.min(reimbursable,num(car.refundCap)):reimbursable;
+  const kmCost = Math.max(0,netKm-tolerance)*num(car.extraKm)-refundKm*num(car.fewerKm);
+  const weighted = (home*num(car.homePrice)+ac*num(car.publicPrice)+dc*num(car.dcPrice))/100;
+  const energy = distance/100*(plug?num(car.powerUse)*weighted/(1-num(car.loss)/100):num(car.fuelUse)*num(car.fuelPrice))*energyFactor+(plug?num(car.chargeFee)*months:0);
+  let tax = 0;
+  for(let year=1;year<=Math.ceil(Math.min(120,months)/12);year++){
+    const amount = present(car.taxes?.[year])?num(car.taxes[year]):num(car.tax);
+    tax += amount*Math.min(12,months-(year-1)*12)/12;
+  }
+  const added = {start:0,monthly:0,annual:0,end:0};
+  for(const item of car.extras || []) added[item.when] += num(item.amount);
+  const start = bill('down','delivery','registration','fees')+added.start;
+  const end = bill('returnFees','damage')+kmCost+added.end;
+  const rows = [months*num(car.lease)+start,energy,tax+years*bill('insurance','gap','roadside'),months*num(car.package)+years*bill('maintenance','wear','tires'),end,months*(bill('parking','care')+added.monthly)+years*added.annual,bill('accessories')+(plug?num(car.wallbox):0),-num(car.credit)];
+  const total = rows.reduce((sum,value)=>sum+value,0);
+  return {months,distance,rows,total,monthly:total/months,missing,start:start+num(car.deposit)+rows[6],end,weighted,invalid:months<1 || months>120 || !Number.isInteger(months) || (plug && (ac < -1e-8 || num(car.loss)>=100)) || !Number.isFinite(total)};
+}
+const nameOf = (car,i)=>(car.name || '').trim() || `Fahrzeug ${i?'B':'A'}`;
+function refresh(){
+  const editors = Array.from($('editors').children);
+  editors.forEach((editor,i)=>updateEditor(editor,state.cars[i]));
+  const distance = $('distance');
+  const km = num(state.km);
+  const result = state.cars.map((car,i)=>{
+    const record = calculate(car,km);
+    const invalidInput = Array.from(editors[i].querySelectorAll('input')).some(input=>!input.disabled && !input.validity.valid);
+    record.invalid ||= invalidInput || !distance.validity.valid;
+    return record;
+  });
+  $('mode').textContent=state.demo?'Beispielwerte · alle Felder sind bearbeitbar.':'Für bekannte Nullbeträge gib 0 ein. Leere optionale Positionen zählen mit 0 €.';
+  $('results').innerHTML = result.map((r,i)=>{
+    const car=state.cars[i];
+    const show=value=>r.invalid?'—':money(value);
+    return `<article class="card result"><div class="eyebrow">FAHRZEUG ${i?'B':'A'} · ${fuelNames[car.type]}</div><h2>${esc(nameOf(car,i))}</h2><div><span class="price">${show(r.monthly)}</span> <span class="unit">/ Monat effektiv</span></div><dl><div><dt>Gesamt · ${r.months || '—'} Monate</dt><dd>${show(r.total)}</dd></div><div><dt>Pro km</dt><dd>${r.distance>0?show(r.total/r.distance):'—'}</dd></div><div><dt>Zahlungsbedarf am Start</dt><dd>${show(r.start)}</dd></div><div><dt>Rückgabe inkl. km</dt><dd>${show(r.end)}</dd></div></dl>${r.invalid?'<p class="note">Bitte Laufzeit, Fahrleistung und Eingabegrenzen prüfen.</p>':r.missing.length?`<p class="note">Zwischensumme · offen: ${r.missing.map(key=>esc(fields[key][0].split(' · ')[0])).join(', ')}</p>`:''}</article>`;
+  }).join('');
+  const available = result.every(r=>!r.invalid && !r.missing.length);
+  const difference = result[0].monthly-result[1].monthly;
+  $('verdict').textContent = !available?'Für einen vollständigen Vergleich bitte die offenen oder ungültigen Eingaben ergänzen.':Math.abs(difference)<0.005?'Beide Fahrzeuge kosten pro Monat gleich viel.':`${nameOf(state.cars[difference>0?1:0],difference>0?1:0)} ist ${money(Math.abs(difference))} pro Monat günstiger.`;
+  const max = Math.max(1,...result.filter(r=>!r.invalid).map(r=>Math.abs(r.monthly)));
+  $('bars').innerHTML = result.map(r=>`<div class="bar"><i style="width:${r.invalid?0:Math.abs(r.monthly)/max*100}%"></i></div>`).join('');
+  $('breakdown').innerHTML = `<table><thead><tr><th scope="col">Kostenblock</th>${state.cars.map((car,i)=>`<th scope="col">${esc(nameOf(car,i))}</th>`).join('')}</tr></thead><tbody>${labels.map((label,i)=>`<tr><th scope="row">${label}</th>${result.map(r=>`<td>${r.invalid?'—':money(r.rows[i]/r.months)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Effektiv pro Monat</th>${result.map(r=>`<td>${r.invalid?'—':money(r.monthly)}</td>`).join('')}</tr></tfoot></table>`;
+  const scenarioInputs = ['scenarioKm','scenarioPrice','scenarioHome'].map($);
+  const scenarioDistance = present(scenarioInputs[0].value)?num(scenarioInputs[0].value):km;
+  const factor = 1+num(scenarioInputs[1].value)/100;
+  const override = present(scenarioInputs[2].value)?num(scenarioInputs[2].value):null;
+  const compare = state.cars.map(car=>calculate(car,scenarioDistance,factor,override));
+  const validScenario = available && scenarioInputs.every(input=>input.validity.valid) && compare.every(r=>!r.invalid && !r.missing.length);
+  $('scenarioResult').textContent = validScenario ? compare.map((r,i)=>`${nameOf(state.cars[i],i)}: ${money(r.monthly)} pro Monat`).join(' · ') : 'Für das Szenario sind vollständige und gültige Eingaben nötig.';
+  $('threshold').textContent = '';
+  const ev = state.cars.findIndex(car=>car.type==='electric');
+  if(validScenario && ev>=0 && state.cars[1-ev].type!=='electric'){
+    const car = state.cars[ev];
+    const away = calculate(car,scenarioDistance,factor,0);
+    const home = calculate(car,scenarioDistance,factor,100);
+    if(!away.missing.length && !home.missing.length && Math.abs(home.monthly-away.monthly)>1e-8){
+      const target=(compare[1-ev].monthly-away.monthly)/(home.monthly-away.monthly)*100;
+      if(target>=0 && target<=100){
+        $('threshold').textContent=`Bei ${target.toLocaleString('de-DE',{maximumFractionDigits:1})} % Heimladeanteil kosten beide gleich viel. Das E-Auto ist bei einem ${home.monthly<away.monthly?'höheren':'niedrigeren'} Anteil günstiger.`;
+      }
+    }
+  }
+  save();
+}
+function render(){
+  $('distance').value = state.km;
+  $('editors').innerHTML=state.cars.map(editorMarkup).join('');
+  refresh();
+}
+$('editors').addEventListener('input',event=>{
+  const input=event.target;
+  const car=state.cars[Number(input.closest('[data-car]').dataset.car)];
+  if(input.dataset.key) car[input.dataset.key]=input.value;
+  if(input.dataset.tax) (car.taxes ||= {})[input.dataset.tax]=input.value;
+  if(input.dataset.entry) car.extras[Number(input.closest('[data-extra]').dataset.extra)][input.dataset.entry]=input.value;
+  refresh();
+});
+$('editors').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button) return;
+  const editor=button.closest('[data-car]');
+  const car=state.cars[Number(editor.dataset.car)];
+  if(button.hasAttribute('data-add')) (car.extras ||= []).push({name:'',amount:'',when:'monthly'});
+  if(button.hasAttribute('data-remove')) car.extras.splice(Number(button.dataset.remove),1);
+  editor.querySelector('[data-extras]').innerHTML=extras(car);
+  if(button.hasAttribute('data-add')) editor.querySelector('[data-extra]:last-child input').focus();
+  else editor.querySelector('[data-add]').focus();
+  refresh();
+});
+$('distance').addEventListener('input',event=>{state.km=event.target.value;refresh();});
+for(const id of ['scenarioKm','scenarioPrice','scenarioHome']) $(id).addEventListener('input',refresh);
+function replace(next){
+  if(!state.demo && state.cars.some(car=>Object.keys(car).length>1) && !confirm('Aktuelle Eingaben durch die gewählte Vorlage ersetzen?')) return;
+  state=next;
+  $('scenarioKm').value='';
+  $('scenarioPrice').value='0';
+  $('scenarioHome').value='';
+  render();
+}
+$('demo').onclick=()=>replace(example());
+$('clear').onclick=()=>replace({demo:false,km:15000,cars:[{type:'petrol'},{type:'electric'}]});
+render();
+</script>
+</html>
+
